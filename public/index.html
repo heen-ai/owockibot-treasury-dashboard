@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>owockibot Treasury Dashboard v2</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--surface:#151515;--surface-2:#1a1a1a;--border:rgba(255,255,255,0.06);--border-hover:rgba(255,255,255,0.12);--amber:#fbbf24;--amber-dim:rgba(251,191,36,0.15);--green:#22c55e;--green-dim:rgba(34,197,94,0.15);--red:#ef4444;--red-dim:rgba(239,68,68,0.15);--blue:#3b82f6;--blue-dim:rgba(59,130,246,0.15);--purple:#a78bfa;--purple-dim:rgba(167,139,250,0.15);--cyan:#06b6d4;--cyan-dim:rgba(6,182,212,0.15);--text:#e5e5e5;--text-dim:#888;--text-muted:#555}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}.container{max-width:1400px;margin:0 auto;padding:2rem 1.5rem}.header{text-align:center;margin-bottom:2.5rem;position:relative}.header::after{content:'';position:absolute;bottom:-1rem;left:50%;transform:translateX(-50%);width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--amber),transparent)}.logo{display:inline-flex;align-items:center;gap:.75rem;margin-bottom:.5rem}.logo-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--amber),#f59e0b);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 0 40px rgba(251,191,36,.25)}.logo h1{font-size:1.8rem;font-weight:800;background:linear-gradient(90deg,var(--amber),#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.header p{color:var(--text-dim);font-size:.85rem;margin-top:.25rem}.live-dot{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:4px;animation:pulse 2s infinite}@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{opacity:.7;box-shadow:0 0 0 6px rgba(34,197,94,0)}}.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.25rem;text-align:center;transition:all .3s ease;position:relative;overflow:hidden}.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),transparent);opacity:0;transition:opacity .3s}.hero-card:hover{border-color:var(--border-hover);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3)}.hero-card:hover::before{opacity:1}.hero-label{font-size:.65rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:.4rem}.hero-value{font-size:1.8rem;font-weight:800}.hero-sub{font-size:.7rem;color:var(--text-dim);margin-top:.2rem}.color-amber{color:var(--amber)}.color-green{color:var(--green)}.color-blue{color:var(--blue)}.color-purple{color:var(--purple)}.color-cyan{color:var(--cyan)}.section{margin-bottom:2.5rem}.section-title{display:flex;align-items:center;gap:.5rem;font-size:1rem;font-weight:700;color:var(--amber);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}.section-title .emoji{font-size:1.15rem}.charts-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}.charts-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}@media(max-width:1024px){.charts-grid-2,.charts-grid-3{grid-template-columns:1fr}}.chart-container{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem}.chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}.chart-title{font-weight:600;font-size:.9rem}.chart-badge{font-size:.65rem;padding:.2rem .6rem;border-radius:20px;font-weight:500}.chart-wrap{position:relative;height:280px}.chart-wrap-sm{height:220px}.chart-wrap-lg{height:350px}.holdings{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}.holding-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:all .3s ease}.holding-card:hover{border-color:var(--border-hover);box-shadow:0 4px 20px rgba(0,0,0,.2)}.holding-name{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem}.holding-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}.holding-symbol{font-weight:600;font-size:.95rem}.holding-amount{font-size:1.3rem;font-weight:700;margin-bottom:.2rem}.holding-usd{font-size:.8rem;color:var(--text-dim)}.builders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}.builder-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem;cursor:pointer;transition:all .3s ease}.builder-card:hover{border-color:var(--amber);transform:translateY(-2px);box-shadow:0 6px 24px rgba(251,191,36,.1)}.builder-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}.builder-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--amber),#f59e0b);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#000}.builder-info{flex:1}.builder-name{font-weight:600;font-size:.9rem}.builder-addr{font-family:monospace;font-size:.7rem;color:var(--text-muted)}.builder-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)}.builder-stat{text-align:center}.builder-stat-value{font-weight:700;font-size:1rem;color:var(--green)}.builder-stat-label{font-size:.65rem;color:var(--text-muted);text-transform:uppercase}.builder-profile{display:none;background:var(--surface-2);border:1px solid var(--amber);border-radius:14px;padding:1.5rem;margin-top:1rem;grid-column:1/-1;animation:slideDown .3s ease}.builder-profile.active{display:block}@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}.builder-profile-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}.builder-profile h3{color:var(--amber);font-size:1.1rem}.builder-bounty-list{max-height:300px;overflow-y:auto}.builder-bounty-item{display:flex;justify-content:space-between;align-items:center;padding:.75rem;background:var(--surface);border-radius:8px;margin-bottom:.5rem;font-size:.85rem}.builder-bounty-title{flex:1;font-weight:500}.builder-bounty-reward{color:var(--green);font-weight:600;margin-right:1rem}.builder-bounty-time{font-size:.75rem;color:var(--text-muted)}.close-profile{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1.2rem;padding:.25rem}.comparison-table{width:100%;border-collapse:collapse;font-size:.85rem}.comparison-table th{text-align:left;padding:.75rem;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);border-bottom:1px solid var(--border)}.comparison-table td{padding:.75rem;border-bottom:1px solid var(--border)}.comparison-table tbody tr:hover{background:var(--surface-2)}.analytics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.5rem}.analytics-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:all .3s ease}.analytics-card:hover{border-color:var(--border-hover)}.analytics-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}.analytics-title{font-size:.8rem;color:var(--text-dim)}.analytics-trend{font-size:.75rem;padding:.15rem .4rem;border-radius:10px}.analytics-trend.up{background:var(--green-dim);color:var(--green)}.analytics-trend.down{background:var(--red-dim);color:var(--red)}.analytics-value{font-size:1.6rem;font-weight:700}.analytics-sub{font-size:.75rem;color:var(--text-muted);margin-top:.25rem}.mechs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}.mech-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;transition:all .3s ease}.mech-card:hover{border-color:var(--border-hover)}.mech-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}.mech-emoji{font-size:1.2rem}.mech-name{font-weight:600;font-size:.9rem;flex:1}.mech-status{font-size:.6rem;padding:.15rem .4rem;border-radius:10px;font-weight:500}.mech-online{background:var(--green-dim);color:var(--green)}.mech-offline{background:var(--red-dim);color:var(--red)}.mech-stats{font-size:.75rem;color:var(--text-dim);line-height:1.6}.mech-stats b{color:var(--text)}.builders-list{display:flex;flex-direction:column;gap:.75rem}.builder-row{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;transition:all .3s;cursor:pointer}.builder-row:hover{border-color:var(--amber)}.builder-rank{font-size:1.2rem;font-weight:800;color:var(--text-muted);min-width:2rem;text-align:center}.builder-rank.gold{color:var(--amber)}.builder-rank.silver{color:#94a3b8}.builder-rank.bronze{color:#b45309}.builder-earned{font-weight:700;color:var(--green)}.builder-count{font-size:.8rem;color:var(--text-dim)}.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px}.bounty-table{width:100%;border-collapse:collapse}.bounty-table th{text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);padding:.75rem 1rem;border-bottom:1px solid var(--border)}.bounty-table td{padding:.75rem 1rem;font-size:.85rem;border-bottom:1px solid var(--border)}.bounty-table tbody tr:hover{background:var(--surface-2)}.status-badge{display:inline-block;font-size:.7rem;padding:.15rem .5rem;border-radius:20px;font-weight:500}.status-completed{background:var(--green-dim);color:var(--green)}.status-claimed{background:var(--amber-dim);color:var(--amber)}.status-cancelled{background:var(--red-dim);color:var(--red)}.status-open{background:var(--blue-dim);color:var(--blue)}.footer{text-align:center;padding:2rem 0;border-top:1px solid var(--border);margin-top:2rem}.footer p{font-size:.75rem;color:var(--text-muted)}.footer a{color:var(--amber);text-decoration:none}.footer a:hover{text-decoration:underline}.skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--surface-2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}.loading-text{color:var(--text-muted);font-size:.85rem;text-align:center;padding:2rem}@media(max-width:768px){.container{padding:1rem}.hero{grid-template-columns:1fr 1fr}.hero-value{font-size:1.4rem}.chart-wrap{height:200px}.builders-grid{grid-template-columns:1fr}}.fade-in{animation:fadeIn .5s ease-out forwards;opacity:0}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.fade-in-delay-1{animation-delay:.1s}.fade-in-delay-2{animation-delay:.2s}.fade-in-delay-3{animation-delay:.3s}.fade-in-delay-4{animation-delay:.4s}.tabs{display:flex;gap:.5rem;margin-bottom:1rem;border-bottom:1px solid var(--border);padding-bottom:.5rem}.tab{padding:.5rem 1rem;border-radius:8px 8px 0 0;font-size:.85rem;font-weight:500;cursor:pointer;transition:all .2s;color:var(--text-dim);border:none;background:none}.tab:hover{color:var(--text)}.tab.active{color:var(--amber);background:var(--amber-dim)}.tab-content{display:none}.tab-content.active{display:block}.category-badge{display:inline-block;font-size:.6rem;padding:.15rem .4rem;border-radius:6px;font-weight:500;margin-right:.25rem}.category-code{background:var(--blue-dim);color:var(--blue)}.category-content{background:var(--purple-dim);color:var(--purple)}.category-design{background:var(--cyan-dim);color:var(--cyan)}.category-research{background:var(--green-dim);color:var(--green)}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">
+      <div class="logo-icon">🐝</div>
+      <div><h1>owockibot Treasury v2</h1></div>
+    </div>
+    <p><span class="live-dot"></span>Live data from Base • Auto-refreshes every 5 min</p>
+  </div>
+  <div class="hero" id="hero">
+    <div class="hero-card fade-in"><div class="hero-label">Treasury Value</div><div class="hero-value color-green" id="treasury-total">...</div><div class="hero-sub">Safe multisig on Base</div></div>
+    <div class="hero-card fade-in fade-in-delay-1"><div class="hero-label">Market Cap</div><div class="hero-value color-amber" id="market-cap">...</div><div class="hero-sub" id="token-price">...</div></div>
+    <div class="hero-card fade-in fade-in-delay-2"><div class="hero-label">Bounties Paid</div><div class="hero-value color-purple" id="bounties-paid">...</div><div class="hero-sub" id="bounties-count">...</div></div>
+    <div class="hero-card fade-in fade-in-delay-3"><div class="hero-label">Active Builders</div><div class="hero-value color-blue" id="active-builders">...</div><div class="hero-sub">unique completers</div></div>
+    <div class="hero-card fade-in fade-in-delay-4"><div class="hero-label">30-Day Views</div><div class="hero-value color-cyan" id="page-views">...</div><div class="hero-sub" id="page-visitors">...</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><span class="emoji">📊</span> Bounty Economics</div>
+    <div class="analytics-grid" id="analytics">
+      <div class="analytics-card fade-in"><div class="analytics-header"><span class="analytics-title">Avg Reward</span><span class="analytics-trend up" id="avg-reward-trend">+12%</span></div><div class="analytics-value color-amber" id="avg-reward">$0</div><div class="analytics-sub">per completed bounty</div></div>
+      <div class="analytics-card fade-in fade-in-delay-1"><div class="analytics-header"><span class="analytics-title">Median Completion Time</span></div><div class="analytics-value color-blue" id="median-time">0h</div><div class="analytics-sub">from claim to completion</div></div>
+      <div class="analytics-card fade-in fade-in-delay-2"><div class="analytics-header"><span class="analytics-title">Completion Rate</span></div><div class="analytics-value color-green" id="completion-rate">0%</div><div class="analytics-sub">of claimed → completed</div></div>
+      <div class="analytics-card fade-in fade-in-delay-3"><div class="analytics-header"><span class="analytics-title">Weekly Burn Rate</span></div><div class="analytics-value color-purple" id="burn-rate">$0</div><div class="analytics-sub">avg bounties paid/week</div></div>
+    </div>
+  </div>
+  <div class="charts-grid-2">
+    <div class="chart-container"><div class="chart-header"><div class="chart-title">📅 Bounties per Week by Status</div><span class="chart-badge" style="background:var(--amber-dim);color:var(--amber)">Stacked</span></div><div class="chart-wrap"><canvas id="stackedBarChart"></canvas></div></div>
+  </div>
+  <div class="charts-grid-3">
+    <div class="chart-container"><div class="chart-header"><div class="chart-title">💰 Treasury Allocation</div><span class="chart-badge" style="background:var(--green-dim);color:var(--green)">Donut</span></div><div class="chart-wrap chart-wrap-sm"><canvas id="treasuryDonut"></canvas></div></div>
+    <div class="chart-container"><div class="chart-header"><div class="chart-title">🏆 Top 10 Most Valuable Bounties</div><span class="chart-badge" style="background:var(--purple-dim);color:var(--purple)">Horizontal</span></div><div class="chart-wrap chart-wrap-sm"><canvas id="topBountiesBar"></canvas></div></div>
+    <div class="chart-container"><div class="chart-header"><div class="chart-title">🎯 Bounty Categories</div><span class="chart-badge" style="background:var(--cyan-dim);color:var(--cyan)">Analysis</span></div><div class="chart-wrap chart-wrap-sm"><canvas id="categoryChart"></canvas></div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><span class="emoji">👷</span> Builder Profiles</div>
+    <div class="tabs"><button class="tab active" data-tab="builders-grid">All Builders</button><button class="tab" data-tab="builder-comparison">Comparison</button></div>
+    <div id="builders-grid" class="tab-content active"><div class="builders-grid" id="buildersGrid"><div class="loading-text">Loading builders...</div></div><div class="builder-profile" id="builderProfile"><div class="builder-profile-header"><h3>Builder Details</h3><button class="close-profile" onclick="closeBuilderProfile()">×</button></div><div id="builderProfileContent"></div></div></div>
+    <div id="builder-comparison" class="tab-content"><div class="table-wrap"><table class="comparison-table" id="comparisonTable"><thead><tr><th>Rank</th><th>Builder</th><th>Bounties</th><th>Total Earned</th><th>Avg Reward</th><th>Completion Rate</th><th>Avg Time</th></tr></thead><tbody id="comparisonBody"><tr><td colspan="7" class="loading-text">Loading comparison...</td></tr></tbody></table></div></div>
+  </div>
+  <!-- Top Builder Earnings Over Time section removed -->
+  <!-- Builder Skill Comparison section removed -->
+  <div class="section">
+    <div class="section-title"><span class="emoji">💰</span> Treasury Holdings</div>
+    <div class="holdings" id="holdings"><div class="loading-text">Loading holdings...</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><span class="emoji">⚙️</span> Active Mechanisms</div>
+    <div class="mechs-grid" id="mechanisms"><div class="loading-text">Loading mechanisms...</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title"><span class="emoji">🎯</span> Recent Bounty Activity</div>
+    <div class="table-wrap"><table class="bounty-table"><thead><tr><th>#</th><th>Bounty</th><th>Category</th><th>Reward</th><th>Status</th><th>Builder</th><th>Time</th></tr></thead><tbody id="bounty-tbody"><tr><td colspan="7" class="loading-text">Loading bounties...</td></tr></tbody></table></div>
+  </div>
+  <div class="footer"><p>Built by <a href="https://heenai.xyz" target="_blank">heenai</a> for the <a href="https://www.owockibot.xyz" target="_blank">owockibot</a> ecosystem</p><p style="margin-top:.5rem">Treasury: <a href="https://basescan.org/address/0xccD7200024A8B5708d381168ec2dB0DC587af83F" target="_blank">0xccD720...af83F</a></p></div>
+</div>
+<script>
+const APIS={ecosystem:'https://stats.owockibot.xyz/ecosystem',stats:'https://stats.owockibot.xyz/stats',bounties:'https://www.owockibot.xyz/api/bounty-board',analytics:'https://stats.owockibot.xyz/analytics?days=30'};
+const identityCache={};
+let allBounties=[],builderData={},ecosystemData={},analyticsData={};
+
+function usd(n){if(n>=1e6)return'$'+(n/1e6).toFixed(1)+'M';if(n>=1e3)return'$'+(n/1e3).toFixed(1)+'K';return'$'+Math.round(n).toLocaleString()}
+function shortAddr(a){if(!a)return'-';return a.slice(0,6)+'...'+a.slice(-4)}
+function timeAgo(dateStr){const date=new Date(dateStr),now=new Date(),diffMs=now-date,diffMins=Math.floor(diffMs/6e4),diffHours=Math.floor(diffMins/60),diffDays=Math.floor(diffHours/24);if(diffDays>0)return diffDays+'d ago';if(diffHours>0)return diffHours+'h ago';if(diffMins>0)return diffMins+'m ago';return'just now'}
+function getTimeDiffHours(created,updated){const start=new Date(created),end=new Date(updated);return Math.round((end-start)/36e5*10)/10}
+function categorizeBounty(title,desc){const text=(title+' '+(desc||'')).toLowerCase();if(text.match(/content|thread|post|blog|video|meme|write|essay|tutorial|explain/i))return'content';if(text.match(/design|logo|banner|sticker|art|graphic|visual|image/i))return'design';if(text.match(/research|analysis|compare|report|track|dashboard|stats|data|listing|bug/i))return'research';if(text.match(/code|api|script|build|bot|integration|sdk|github|deploy|smart contract/i))return'code';return'other'}
+
+async function getIdentity(address){return{name:null}}
+
+function getInitials(addr){if(!addr)return'??';return addr.slice(2,4).toUpperCase()}
+function openBuilderProfile(addr){const builder=builderData[addr];if(!builder)return;const profileEl=document.getElementById('builderProfile'),contentEl=document.getElementById('builderProfileContent'),claimed=builder.bounties.filter(b=>b.status==='claimed'),completed=builder.bounties.filter(b=>b.status==='completed');let html='<div style="margin-bottom:1rem"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem"><div class="builder-avatar">'+getInitials(addr)+'</div><div><div style="font-weight:600;font-size:1.1rem">'+(builder.identity?.name||shortAddr(addr))+'</div><div style="font-family:monospace;font-size:.75rem;color:var(--text-muted)">'+addr+'</div></div></div>';html+='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1rem"><div style="text-align:center;padding:.75rem;background:var(--surface);border-radius:8px"><div style="font-size:1.4rem;font-weight:700;color:var(--green)">$'+builder.earned.toLocaleString()+'</div><div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase">Total Earned</div></div><div style="text-align:center;padding:.75rem;background:var(--surface);border-radius:8px"><div style="font-size:1.4rem;font-weight:700;color:var(--amber)">'+builder.bounties.length+'</div><div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase">Bounties</div></div><div style="text-align:center;padding:.75rem;background:var(--surface);border-radius:8px"><div style="font-size:1.4rem;font-weight:700;color:var(--blue)">'+(completed.length/builder.bounties.length*100).toFixed(0)+'%</div><div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase">Completion</div></div><div style="text-align:center;padding:.75rem;background:var(--surface);border-radius:8px"><div style="font-size:1.4rem;font-weight:700;color:var(--purple)">'+(builder.avgTime||0)+'h</div><div style="font-size:.65rem;color:var(--text-muted);text-transform:uppercase">Avg Time</div></div></div></div>';html+='<h4 style="font-size:.9rem;margin-bottom:.75rem;color:var(--text)">All Bounties</h4><div class="builder-bounty-list">';builder.bounties.sort((a,b)=>b.id-a.id).forEach(b=>{const cat=categorizeBounty(b.title,b.description);html+='<div class="builder-bounty-item"><div><div class="builder-bounty-title">'+b.title.slice(0,40)+(b.title.length>40?'...':'')+'</div><span class="category-badge category-'+cat+'">'+cat+'</span></div><div style="display:flex;align-items:center"><span class="builder-bounty-reward">$'+b.reward_usdc+'</span><span class="status-badge status-'+b.status+'">'+b.status+'</span></div></div>'});html+='</div>';contentEl.innerHTML=html;profileEl.classList.add('active');profileEl.scrollIntoView({behavior:'smooth',block:'center'})}
+function closeBuilderProfile(){document.getElementById('builderProfile').classList.remove('active')}
+document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));tab.classList.add('active');document.getElementById(tab.dataset.tab).classList.add('active')})});
+
+async function loadDashboard(){
+  console.log('--- Starting loadDashboard ---');
+  const[eco,stats,bounties,analytics]=await Promise.all([
+    fetch(APIS.ecosystem).then(r=>r.json()).catch(e => { console.error('Ecosystem API error:', e); return null; }),
+    fetch(APIS.stats).then(r=>r.json()).catch(e => { console.error('Stats API error:', e); return null; }),
+    fetch(APIS.bounties).then(r=>r.json()).catch(e => { console.error('Bounties API error:', e); return []; }),
+    fetch(APIS.analytics).then(r=>r.json()).catch(e => { console.error('Analytics API error:', e); return null; })
+  ]);
+  console.log('API Responses:', { eco, stats, bounties, analytics });
+
+  allBounties=bounties;
+  ecosystemData=eco||{};
+  analyticsData=analytics||{};
+
+  // Hero stats
+  if(eco){
+    document.getElementById('treasury-total').textContent=usd(eco.treasury.total);
+    document.getElementById('market-cap').textContent=usd(eco.marketCap);
+    document.getElementById('token-price').textContent='$'+((eco.tokenPrice||0)*1e6).toFixed(3)+' per M tokens';
+  }
+
+  const completed=bounties.filter(b=>b.status==='completed'),
+        claimed=bounties.filter(b=>b.status==='claimed'),
+        totalPaid=completed.reduce((s,b)=>s+b.reward_usdc,0);
+
+  document.getElementById('bounties-paid').textContent=usd(totalPaid);
+  document.getElementById('bounties-count').textContent=completed.length+' completed of '+bounties.length;
+  const uniqueBuilders=new Set(completed.map(b=>b.claimer_address).filter(Boolean));
+  document.getElementById('active-builders').textContent=uniqueBuilders.size;
+
+  if(analytics){
+    document.getElementById('page-views').textContent=analytics.summary?.totalViews?.toLocaleString()||'0';
+    document.getElementById('page-visitors').textContent=analytics.summary?.totalVisitors?.toLocaleString()+' visitors'||'';
+  }
+  console.log('Hero stats rendered');
+
+  // Analytics
+  const avgReward=completed.length?totalPaid/completed.length:0;
+  document.getElementById('avg-reward').textContent=usd(avgReward);
+  const completionTimes=completed.filter(b=>b.claimer_address).map(b=>getTimeDiffHours(b.created_at,b.updated_at)).filter(t=>t>=0);
+  const medianTime=completionTimes.length?completionTimes.sort((a,b)=>a-b)[Math.floor(completionTimes.length/2)]:0;
+  document.getElementById('median-time').textContent=medianTime.toFixed(1)+'h';
+  const completionRate=Math.min(100,(completed.length+claimed.length+bounties.filter(b=>b.status==='cancelled').length)?completed.length/(completed.length+claimed.length+bounties.filter(b=>b.status==='cancelled').length)*100:0);
+  document.getElementById('completion-rate').textContent=completionRate.toFixed(0)+'%';
+  const weeksActive=4,weeklyBurn=totalPaid/weeksActive;
+  document.getElementById('burn-rate').textContent=usd(weeklyBurn);
+  console.log('Analytics rendered');
+
+  // Holdings
+  if(eco){
+    const holdingsEl=document.getElementById('holdings'),
+          tokens=[
+            {symbol:'WETH',amount:eco.treasury.weth?.amount||0,usd:eco.treasury.weth?.usd||0,color:'#627eea',icon:'Ξ'},
+            {symbol:'USDC',amount:eco.treasury.usdc?.amount||0,usd:eco.treasury.usdc?.usd||0,color:'#2775ca',icon:'$'},
+            {symbol:'ETH',amount:eco.treasury.eth?.amount||0,usd:eco.treasury.eth?.usd||0,color:'#627eea',icon:'Ξ'}
+          ].filter(t=>parseFloat(t.amount)>0||t.usd>0);
+    holdingsEl.innerHTML=tokens.map(t=>'<div class="holding-card fade-in"><div class="holding-name"><div class="holding-icon" style="background:'+t.color+'20;color:'+t.color+'">'+t.icon+'</div><span class="holding-symbol">'+t.symbol+'</span></div><div class="holding-amount">'+parseFloat(t.amount).toLocaleString(undefined,{maximumFractionDigits:4})+'</div><div class="holding-usd">'+usd(t.usd)+'</div></div>').join('');
+  }
+  console.log('Holdings rendered');
+
+  // Charts
+  if(bounties.length){
+    // Scatter chart removed
+
+    const weekData={};
+    bounties.forEach(b=>{const week=new Date(b.created_at).toISOString().slice(0,10);weekData[week]=weekData[week]||{completed:0,claimed:0,cancelled:0,open:0};weekData[week][b.status]=(weekData[week][b.status]||0)+1});
+    const weeks=Object.keys(weekData).slice(-8).sort();
+    new Chart(document.getElementById('stackedBarChart'),{type:'bar',data:{labels:weeks,datasets:[{label:'Completed',data:weeks.map(w=>weekData[w].completed),backgroundColor:'#22c55e'},{label:'Claimed',data:weeks.map(w=>weekData[w].claimed),backgroundColor:'#fbbf24'},{label:'Open',data:weeks.map(w=>weekData[w].open||0),backgroundColor:'#3b82f6'},{label:'Cancelled',data:weeks.map(w=>weekData[w].cancelled),backgroundColor:'#ef4444'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:'#888',padding:15,usePointStyle:true}},tooltip:{mode:'index',intersect:false}},scales:{x:{stacked:true,grid:{color:'rgba(255,255,255,.03)'},ticks:{color:'#555'}},y:{stacked:true,grid:{color:'rgba(255,255,255,.03)'},ticks:{color:'#555'}}}}});
+
+    const top10=bounties.filter(b=>b.status==='completed').sort((a,b)=>b.reward_usdc-a.reward_usdc).slice(0,10);
+    new Chart(document.getElementById('topBountiesBar'),{type:'bar',indexAxis:'y',data:{labels:top10.map(b=>b.title.slice(0,25)+(b.title.length>25?'...':'')),datasets:[{label:'Reward',data:top10.map(b=>b.reward_usdc),backgroundColor:'#a78bfa',borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.x}},indexAxis:'y'},scales:{x:{grid:{color:'rgba(255,255,255,.03)'},ticks:{color:'#555',callback:v=>'$'+v}},y:{grid:{display:false},ticks:{color:'#888',font:{size:10}}}}}});
+
+    const catCounts={code:0,content:0,design:0,research:0,other:0};
+    bounties.forEach(b=>{catCounts[categorizeBounty(b.title,b.description)]++});
+    new Chart(document.getElementById('categoryChart'),{type:'doughnut',data:{labels:['Code','Content','Design','Research','Other'],datasets:[{data:[catCounts.code,catCounts.content,catCounts.design,catCounts.research,catCounts.other],backgroundColor:['#3b82f6','#a78bfa','#06b6d4','#22c55e','#888'],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{color:'#888',padding:15,usePointStyle:true}}}}});
+  }
+
+  if(eco){
+    const total=eco.treasury.total||1,dex=eco.dexLiquidity||0,staked=eco.staked?.usd||0,paid=totalPaid;
+    new Chart(document.getElementById('treasuryDonut'),{type:'doughnut',data:{labels:['WETH','USDC','DEX Liquidity','Bounties Paid'],datasets:[{data:[eco.treasury.weth?.usd||0,eco.treasury.usdc?.usd||0,dex,paid],backgroundColor:['#627eea','#2775ca','#8b5cf6','#22c55e'],borderWidth:0,hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{color:'#888',padding:15,usePointStyle:true}}}}});
+  }
+
+  builderData={};
+  completed.forEach(b=>{const addr=b.claimer_address;if(!addr)return;if(!builderData[addr]){builderData[addr]={bounties:[],earned:0,identity:null}}builderData[addr].bounties.push(b);builderData[addr].earned+=b.reward_usdc});
+  const builderList=Object.entries(builderData).sort((a,b)=>b[1].earned-a[1].earned);
+  const buildersGrid=document.getElementById('buildersGrid');
+  buildersGrid.innerHTML='';
+
+  for(const[addr,builder]of builderList.slice(0,12)){
+    const identity=await getIdentity(addr);
+    builder.identity=identity;
+    const completedB=builder.bounties.filter(b=>b.status==='completed').length;
+    const avgTime=builder.bounties.filter(b=>b.claimer_address).reduce((s,b)=>s+getTimeDiffHours(b.created_at,b.updated_at),0)/builder.bounties.length;
+    builder.avgTime=avgTime.toFixed(1);
+    const card=document.createElement('div');
+    card.className='builder-card fade-in';
+    card.innerHTML='<div class="builder-header"><div class="builder-avatar">'+getInitials(addr)+'</div><div class="builder-info"><div class="builder-name">'+(identity.name||shortAddr(addr))+'</div><div class="builder-addr">'+shortAddr(addr)+'</div></div></div><div class="builder-stats"><div class="builder-stat"><div class="builder-stat-value">$'+builder.earned.toLocaleString()+'</div><div class="builder-stat-label">Earned</div></div><div class="builder-stat"><div class="builder-stat-value">'+builder.bounties.length+'</div><div class="builder-stat-label">Bounties</div></div><div class="builder-stat"><div class="builder-stat-value">'+(builder.bounties.length?Math.round(builder.earned/builder.bounties.length):0)+'</div><div class="builder-stat-label">Avg $</div></div></div>';
+    card.onclick=()=>openBuilderProfile(addr);
+    buildersGrid.appendChild(card);
+  }
+
+  const compBody=document.getElementById('comparisonBody');
+  compBody.innerHTML=builderList.slice(0,10).map(([addr,builder],i)=>{
+    const completedB=builder.bounties.filter(b=>b.status==='completed').length;
+    const rankClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    return'<tr><td><span class="builder-rank '+rankClass+'">'+(i+1)+'</span></td><td><a href="https://basescan.org/address/'+addr+'" target="_blank" style="color:var(--amber);text-decoration:none">'+(builder.identity?.name||shortAddr(addr))+'</a></td><td>'+builder.bounties.length+'</td><td style="color:var(--green);font-weight:600">$'+builder.earned.toLocaleString()+'</td><td>$'+(builder.bounties.length?Math.round(builder.earned/builder.bounties.length):0)+'</td><td>'+(completedB>0?'100':'0')+'%</td><td>'+(builder.avgTime||0)+'h</td></tr>'
+  }).join('');
+
+  // Earnings line chart removed
+  if(builderList.length>=3){    // Radar chart removed
+  }
+
+  if(stats&&stats.mechanisms){
+    const mechsEl=document.getElementById('mechanisms');
+    const online=stats.mechanisms.filter(m=>m.status==='online');
+    mechsEl.innerHTML=online.slice(0,8).map(m=>{
+      const statLines=Object.entries(m.stats||{}).filter(([k])=>k!=='dbConnected').slice(0,4).map(([k,v])=>'<b>'+k.replace(/([A-Z])/g,' $1').trim()+'</b>: '+v).join('<br>');
+      return'<div class="mech-card fade-in"><div class="mech-header"><span class="mech-emoji">'+(m.emoji||'⚙️')+'</span><span class="mech-name">'+m.name+'</span><span class="mech-status mech-online">online</span></div><div class="mech-stats">'+statLines+'</div></div>'
+    }).join('');
+  }
+
+  const tbody=document.getElementById('bounty-tbody');
+  tbody.innerHTML=bounties.sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at)).slice(0,25).map(b=>{
+    const cat=categorizeBounty(b.title,b.description);
+    return'<tr class="fade-in"><td style="color:var(--text-muted);font-weight:600">'+b.id+'</td><td><div style="font-weight:500">'+b.title.slice(0,35)+(b.title.length>35?'...':'')+'</div><span class="category-badge category-'+cat+'">'+cat+'</span></td><td style="font-weight:600;color:var(--green)">$'+b.reward_usdc+'</td><td><span class="status-badge status-'+b.status+'">'+b.status+'</span></td><td style="font-family:monospace;font-size:.75rem;color:var(--text-dim)">'+(b.claimer_address?'<a href="https://basescan.org/address/'+b.claimer_address+'" target="_blank" style="color:inherit">'+shortAddr(b.claimer_address)+'</a>':'-')+'</td><td style="font-size:.75rem;color:var(--text-muted)">'+timeAgo(b.updated_at)+'</td></tr>'
+  }).join('');
+}
+
+Chart.defaults.font.family='Inter';
+Chart.defaults.color='#555';
+loadDashboard();
+setInterval(()=>loadDashboard(),300000);
+</script>
